@@ -1,0 +1,25 @@
+### Gradle ###
+.gradle/
+**/build/
+
+### Java ###
+**/bin/
+**/out/
+
+### IDEs ###
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.sts4-cache/
+.factorypath
+.springBeans
+.apt_generated
+
+### VS Code ###
+.vscode/
+
+### OS ###
+Thumbs.db
+Desktop.ini
