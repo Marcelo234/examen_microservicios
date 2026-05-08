@@ -1,0 +1,2 @@
+rootProject.name='sistemaescolar'
+include 'estudiantes','cursos','eurekaserver','apigateway', 'profesores'

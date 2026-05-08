@@ -1,0 +1,15 @@
+package com.unibe.profesores;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+
+@SpringBootApplication
+@EnableDiscoveryClient
+public class ProfesoresApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ProfesoresApplication.class, args);
+	}
+
+}
