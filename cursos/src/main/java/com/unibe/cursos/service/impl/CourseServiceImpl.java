@@ -1,6 +1,8 @@
 package com.unibe.cursos.service.impl;
 
 import com.unibe.cursos.dto.CoursePatchRequest;
+import com.unibe.cursos.dto.ProfesorDTO;
+import com.unibe.cursos.dto.ProfesorFeignApi;
 import com.unibe.cursos.entity.Course;
 import com.unibe.cursos.exception.ResourceNotFoundException;
 import com.unibe.cursos.repository.CourseRepository;
@@ -10,13 +12,18 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
+@Transactional
 public class CourseServiceImpl implements CourseService {
 
 	private final CourseRepository courseRepository;
+	private final ProfesorFeignApi profesorFeignApi;
 
-	public CourseServiceImpl(CourseRepository courseRepository) {
+	public CourseServiceImpl(CourseRepository courseRepository, ProfesorFeignApi profesorFeignApi) {
 		this.courseRepository = courseRepository;
+		this.profesorFeignApi = profesorFeignApi;
 	}
 
 	@Override
@@ -28,6 +35,12 @@ public class CourseServiceImpl implements CourseService {
 	public Course findById(Long id) {
 		return courseRepository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Curso no encontrado con id: " + id));
+	}
+
+	//Obtener todos los profesores
+	@Override
+	public List<ProfesorDTO> findAllProfesores() {
+		return profesorFeignApi.obtenerProfesores();
 	}
 
 	@Override

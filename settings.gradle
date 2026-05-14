@@ -1,2 +1,2 @@
 rootProject.name='sistemaescolar'
-include 'estudiantes','cursos','eurekaserver','apigateway', 'profesores'
+include 'estudiantes','cursos','eurekaserver','apigateway', 'profesores', 'configserver'

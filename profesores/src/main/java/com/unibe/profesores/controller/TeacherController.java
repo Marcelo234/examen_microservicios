@@ -5,7 +5,6 @@ import com.unibe.profesores.service.TeacherService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.swing.text.html.parser.Entity;
 import java.util.List;
 
 @RestController
@@ -17,7 +16,7 @@ public class TeacherController {
     //inyeccion de dependencias via constructor
     public TeacherController(TeacherService teacherService) {this.teacherService = teacherService;}
 
-    @GetMapping
+    @GetMapping()
     public List<Teacher> getTeachers() {
         return teacherService.getAllTeachers();
     }

@@ -1,6 +1,7 @@
 package com.unibe.cursos.controller;
 
 import com.unibe.cursos.dto.CoursePatchRequest;
+import com.unibe.cursos.dto.ProfesorDTO;
 import com.unibe.cursos.entity.Course;
 import com.unibe.cursos.service.CourseService;
 import jakarta.validation.Valid;
@@ -19,6 +20,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/courses")
 public class CourseController {
@@ -27,6 +30,11 @@ public class CourseController {
 
 	public CourseController(CourseService courseService) {
 		this.courseService = courseService;
+	}
+
+	@GetMapping("/teachers")
+	public List<ProfesorDTO> findAllProfesores() {
+		return courseService.findAllProfesores();
 	}
 
 	@GetMapping

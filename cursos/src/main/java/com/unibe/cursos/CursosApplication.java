@@ -3,9 +3,11 @@ package com.unibe.cursos;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
 @EnableDiscoveryClient // para que eureka lo encuentre
+@EnableFeignClients // Le avisa a spring que va usar clientes Feign en este proyecto para que arranque
 public class CursosApplication {
 
 	public static void main(String[] args) {

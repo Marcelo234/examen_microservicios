@@ -3,12 +3,14 @@ package com.unibe.profesores.service.impl;
 import com.unibe.profesores.entity.Teacher;
 import com.unibe.profesores.repository.TeacherRepository;
 import com.unibe.profesores.service.TeacherService;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@Transactional
 public class TeacherServiceImpl implements TeacherService {
 
     private final TeacherRepository teacherRepository;
